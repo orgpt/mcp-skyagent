@@ -1,0 +1,18 @@
+{
+  "name": "skyagent",
+  "description": "SkyAgent: cheap flight search, fare comparison and the cheapest days to fly",
+  "owner": {
+    "name": "SkyAgent",
+    "url": "https://skyagent.app"
+  },
+  "plugins": [
+    {
+      "name": "skyagent",
+      "source": "./plugins/skyagent",
+      "description": "Find cheap flights, compare fares and the cheapest days to fly, in 12 languages",
+      "version": "1.0.0",
+      "category": "travel",
+      "keywords": ["flights", "travel", "airfare", "airports", "airlines"]
+    }
+  ]
+}

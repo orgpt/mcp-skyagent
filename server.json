@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.orgpt/skyagent",
+  "title": "SkyAgent",
+  "description": "Find cheap flights, compare fares and the cheapest days to fly, in 12 languages.",
+  "repository": {
+    "url": "https://github.com/orgpt/skyagent-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://skyagent.app",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://skyagent.app/mcp"
+    }
+  ]
+}

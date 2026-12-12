@@ -1,0 +1,13 @@
+{
+  "name": "skyagent",
+  "displayName": "SkyAgent",
+  "version": "1.0.0",
+  "description": "Find cheap flights, compare fares and the cheapest days to fly, in 12 languages",
+  "author": {
+    "name": "SkyAgent",
+    "url": "https://skyagent.app"
+  },
+  "homepage": "https://skyagent.app",
+  "repository": "https://github.com/orgpt/skyagent-mcp",
+  "keywords": ["flights", "travel", "airfare", "airports", "airlines"]
+}
