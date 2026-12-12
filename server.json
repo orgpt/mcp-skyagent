@@ -4,7 +4,7 @@
   "title": "SkyAgent",
   "description": "Find cheap flights, compare fares and the cheapest days to fly, in 12 languages.",
   "repository": {
-    "url": "https://github.com/orgpt/skyagent-mcp",
+    "url": "https://github.com/orgpt/mcp-skyagent",
     "source": "github"
   },
   "websiteUrl": "https://skyagent.app",

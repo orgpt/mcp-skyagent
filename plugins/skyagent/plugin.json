@@ -1,0 +1,92 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "skyagent",
+  "version": "1.0.0",
+  "description": "Find cheap flights, compare fares and the cheapest days to fly, in 12 languages.",
+  "author": {
+    "name": "SkyAgent",
+    "email": "support@skyagent.app",
+    "url": "https://skyagent.app"
+  },
+  "homepage": "https://skyagent.app",
+  "repository": "https://github.com/orgpt/mcp-skyagent",
+  "keywords": ["flights", "travel", "airfare", "cheap flights", "airports", "airlines"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SkyAgent",
+        "shortDescription": "Find and compare cheap flights",
+        "longDescription": "SkyAgent searches cheap flights across many booking sites and shows them as cards with price, times, stops and airline. It finds airport codes from city names in any language, shows the cheapest days of a month on a route, and gives facts and popular routes for 100 major airlines. Prices are recent fares per passenger; booking is finished on SkyAgent and its travel partners. Works in 12 languages, including Arabic.",
+        "developerName": "SkyAgent",
+        "category": "Travel",
+        "capabilities": ["Interactive", "Read"],
+        "websiteURL": "https://skyagent.app",
+        "supportURL": "https://skyagent.app/en/contact",
+        "privacyPolicyURL": "https://skyagent.app/en/privacy",
+        "termsOfServiceURL": "https://skyagent.app/en/terms",
+        "defaultPrompt": [
+          "Find flights from Cairo to Dubai on 18 January, back on 25 January",
+          "What are the cheapest days to fly from Cairo to Istanbul in March?",
+          "Tell me about Emirates and its popular routes"
+        ],
+        "brandColor": "#FF6A13",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Round-trip flight search from city names",
+              "prompt": "Find flights from Cairo to Dubai on 18 January, back on 25 January",
+              "tools_triggered": "find_places, search_flights",
+              "expected_behavior": "Resolves Cairo and Dubai to airport codes, then shows up to 8 flight cards with price in USD, times, stops and airline."
+            },
+            {
+              "description": "Arabic search with a local currency",
+              "prompt": "رحلات من دبي إلى لندن من 18 إلى 20 ديسمبر بالجنيه المصري",
+              "tools_triggered": "search_flights",
+              "expected_behavior": "Calls search_flights with currency egp and locale ar; the flight cards and the answer are in Arabic with prices in Egyptian pounds."
+            },
+            {
+              "description": "Cheapest days in a month",
+              "prompt": "What are the cheapest days to fly from Cairo to Istanbul in March?",
+              "tools_triggered": "cheapest_days",
+              "expected_behavior": "Lists the cheapest dates in March on that route with the fare for each day."
+            },
+            {
+              "description": "Airline facts",
+              "prompt": "Tell me about Emirates and its popular routes",
+              "tools_triggered": "airline_info",
+              "expected_behavior": "Gives facts about Emirates and lists its popular routes."
+            },
+            {
+              "description": "Airport code lookup",
+              "prompt": "What are the airport codes for London?",
+              "tools_triggered": "find_places",
+              "expected_behavior": "Lists London's airports with their IATA codes, such as LHR and LGW."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Hotel booking is out of scope",
+              "prompt": "Book me a hotel in Paris for next weekend"
+            },
+            {
+              "description": "Train travel is out of scope",
+              "prompt": "What time is the next train from London to Manchester?"
+            },
+            {
+              "description": "General question unrelated to travel",
+              "prompt": "Write a poem about the ocean"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: flight search, cheapest days, airport codes and airline facts."
+      }
+    }
+  }
+}

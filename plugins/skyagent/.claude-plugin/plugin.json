@@ -8,6 +8,6 @@
     "url": "https://skyagent.app"
   },
   "homepage": "https://skyagent.app",
-  "repository": "https://github.com/orgpt/skyagent-mcp",
+  "repository": "https://github.com/orgpt/mcp-skyagent",
   "keywords": ["flights", "travel", "airfare", "airports", "airlines"]
 }

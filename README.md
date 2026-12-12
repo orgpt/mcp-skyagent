@@ -22,7 +22,7 @@ All tools are read-only. Booking is finished on [skyagent.app](https://skyagent.
 ### Claude Code
 
 ```
-/plugin marketplace add orgpt/skyagent-mcp
+/plugin marketplace add orgpt/mcp-skyagent
 /plugin install skyagent@skyagent
 ```
 
@@ -30,6 +30,12 @@ Or add the server directly:
 
 ```
 claude mcp add --transport http skyagent https://skyagent.app/mcp
+```
+
+### Codex and ChatGPT plugins
+
+```
+codex plugin marketplace add orgpt/mcp-skyagent
 ```
 
 ### Claude (claude.ai and desktop)
